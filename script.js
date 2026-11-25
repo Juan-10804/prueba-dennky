@@ -4,23 +4,24 @@ document.querySelector("form").addEventListener("submit", function(e) {
     e.preventDefault();
     if(verification()){
         alert("Tu cuenta ha sido creada exitosamente");
+    }else{
+        alert("Error de cuenta creada vuelta intentar");
     }
-    
 });
 
-
 function verification(){
-  console.log("Verificacion exitosa")
-
+    
  let password = document.getElementById('password');
  let confirmPassword = document.getElementById('confirmPassword');
 
  let regex = /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>]).{8,}$/;
 
     if (!regex.test(password.value)) {
-
+        
         document.getElementById("passError").style.display = "block";
         document.getElementById("matchError").style.display = "none";
+
+        console.error("Error de cuenta vuelva ingresar ");
 
         return false;
     }
@@ -30,18 +31,20 @@ function verification(){
 if(password.value != confirmPassword.value){
     document.getElementById("matchError").style.display= "block";
 
+    console.error("Error de cuenta vuelva ingresar ");
+
     return false;   
 
 }else{
 
     document.getElementById("matchError").style.display = "none";
     
+    console.log("Verificacion exitosa")
+    
     return true;
-
+    
 }
 }
-
-
 
 let togglePassword = document.getElementById("togglePassword");
 let password = document.getElementById("password");
@@ -56,11 +59,8 @@ togglePassword.addEventListener("click", function() {
 
 });
 
-
- 
 let toggleConfirm= document.getElementById("toggleConfirm");
 let confirmPassword = document.getElementById("confirmPassword");
-
 
 toggleConfirm.addEventListener("click", function() {
 
@@ -69,5 +69,4 @@ toggleConfirm.addEventListener("click", function() {
     } else {
         confirmPassword.type = "password";
     }
-
 });
