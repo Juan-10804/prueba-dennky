@@ -40,7 +40,6 @@ if(password.value != confirmPassword.value){
     document.getElementById("matchError").style.display = "none";
     
     console.log("Verificacion exitosa")
-    
     return true;
     
 }
@@ -69,4 +68,15 @@ toggleConfirm.addEventListener("click", function() {
     } else {
         confirmPassword.type = "password";
     }
+}); 
+
+password.addEventListener("input", function(){
+    let regexPass =  /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>]).{8,}$/;
+
+    if (password.value.length >=8 && !regexPass.test(password.value)) {
+        document.getElementById("passError").style.display = "block";
+    }else{
+        document.getElementById("passError").style.display = "none";
+    }
 });
+
