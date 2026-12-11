@@ -33,8 +33,14 @@
                     <input type="password" id="password" placeholder="............." required>
                     <span class="eye" id="togglePassword">👁️</span>
                 </div>
-                <span id="passError" style="color:red;font-size: 11px; display:none;">It must have 8 characters, 1 uppercase letter, 1 number, and 1 special character </span>
-                
+               
+                <div id="reglas">
+                    <p id="regMayus" class="invalida">ABC Una letra mayúscula</p>
+                    <p id="regMinus" class="invalida">abc Una letra minúscula</p>
+                    <p id="regNumero" class="invalida">123 Un número</p>
+                    <p id="regEspecial" class="invalida">*** Un carácter especial</p>
+                    <p id="regLargo" class="invalida">8 Al menos 8 caracteres</p>
+                </div>
 
                
                 <label for="confirmPassword">Confirm password</label>

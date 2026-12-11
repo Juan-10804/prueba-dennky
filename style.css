@@ -118,4 +118,20 @@ button:hover {
     }
 
 }
+#reglas p {
+    font-size: 12px;
+    margin: 4px 0;
+}
 
+#reglas p.valida {
+    color: green;
+}
+
+#reglas p.invalida {
+    color: red;
+}
+
+.input-error {
+    border: 1px solid red !important;
+    background-color: #fde8e8 !important;
+}

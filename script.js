@@ -18,7 +18,7 @@ function verification(){
 
     if (!regex.test(password.value)) {
         
-        document.getElementById("passError").style.display = "block";
+        
         document.getElementById("matchError").style.display = "none";
 
         console.error("Error de cuenta vuelva ingresar ");
@@ -26,8 +26,7 @@ function verification(){
         return false;
     }
 
-    document.getElementById("passError").style.display = "none";
-
+    
 if(password.value != confirmPassword.value){
     document.getElementById("matchError").style.display= "block";
 
@@ -70,13 +69,39 @@ toggleConfirm.addEventListener("click", function() {
     }
 }); 
 
-password.addEventListener("input", function(){
-    let regexPass =  /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>]).{8,}$/;
+function cambiarRegla(id, cumple){
+    let regla = document.getElementById(id);
 
-    if (password.value.length >=8 && !regexPass.test(password.value)) {
-        document.getElementById("passError").style.display = "block";
+    if (cumple) {
+        regla.classList.add("valida");
+        regla.classList.remove("invalida");
     }else{
-        document.getElementById("passError").style.display = "none";
+        regla.classList.add("invalida");
+        regla.classList.remove("valida");
+    }
+}
+
+password.addEventListener("input", function(){
+    let tieneMayus = /[A-Z]/.test(password.value);
+    let tieneMinus = /[a-z]/.test(password.value);
+    let tieneNumero = /\d/.test(password.value);
+    let tieneEspecial = /[^A-Za-z0-9]/.test(password.value);
+    let tieneLargo = password.value.length >= 8;
+
+    cambiarRegla("regMayus", tieneMayus);
+    cambiarRegla("regMinus", tieneMinus);
+    cambiarRegla("regNumero", tieneNumero);
+    cambiarRegla("regEspecial", tieneEspecial);
+    cambiarRegla("regLargo", tieneLargo);
+
+    let todoBien = tieneMayus && tieneMinus && tieneNumero && tieneEspecial && tieneLargo;
+
+    if (password.value != "" && !todoBien) {
+        password.classList.add("input-error");
+       
+    }else{
+        password.classList.remove("input-error");
+       
     }
 });
 
